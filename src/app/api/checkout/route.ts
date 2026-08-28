@@ -62,6 +62,24 @@ export async function POST(request: NextRequest) {
       ],
       shipping_address_collection: { allowed_countries: ["US", "CA"] },
       phone_number_collection: { enabled: true },
+      custom_fields: [
+        {
+          key: "google_review_link",
+          label: {
+            type: "custom",
+            custom: "Your Google Business review link",
+          },
+          type: "text",
+          text: { minimum_length: 10, maximum_length: 500 },
+          optional: false,
+        },
+      ],
+      custom_text: {
+        submit: {
+          message:
+            "We'll program your card with this link before shipping. You can find it in Google Maps under your business → Share → Get review link.",
+        },
+      },
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel`,
       metadata: { quantity: String(quantity) },
