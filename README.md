@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tapcenda
 
-## Getting Started
+A storefront for the Tapcenda NFC Google Reviews card — a physical card businesses place at their counter so customers can tap their phone and get sent straight to the business's Google review page.
 
-First, run the development server:
+**Live site:** https://www.tapcenda.com
+
+## What it sells
+
+One product, two tiers, Stripe Checkout for payment:
+
+- **1 card** — $30
+- **2-pack** — $50 (save $10)
+
+## Stack
+
+| Layer     | Tech                                          |
+| --------- | ---------------------------------------------- |
+| Framework | Next.js 16 (App Router) + TypeScript           |
+| Styling   | Tailwind CSS v4                                |
+| Fonts     | Source Serif 4 (display) + Source Sans 3 (body)|
+| Payments  | Stripe Checkout (hosted, inline `price_data`)  |
+| Hosting   | Vercel                                         |
+
+There's no database — Stripe is the system of record for orders.
+
+## Getting started
 
 ```bash
+npm install
+# create .env.local with your own Stripe keys (see below), then:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set these in `.env.local` for local development (never committed — `.env*` is gitignored):
 
-## Learn More
+| Variable | Where to get it | Notes |
+| --- | --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe Dashboard → Developers → API keys | Server-side only. Test keys start with `sk_test_`, live keys with `sk_live_`. **Use a test key for local development** — a live key will charge real cards. |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe Dashboard → Developers → API keys | Safe to expose client-side. Test keys start with `pk_test_`, live keys with `pk_live_`. |
 
-To learn more about Next.js, take a look at the following resources:
+For production, set the same variables in the Vercel project's environment variables (Project → Settings → Environment Variables) — local `.env.local` is never deployed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/
+  page.tsx              — storefront (Header → Hero → Product → How It Works → Pricing → FAQ → Footer)
+  api/checkout/route.ts — creates a Stripe Checkout Session; price is computed server-side, never trusted from the client
+  success/, cancel/     — post-checkout pages
+  privacy/, terms/      — legal pages
+  robots.ts, sitemap.ts — SEO metadata routes
+  icon.png, apple-icon.png — favicon / touch icon (Next.js file convention)
+src/components/          — storefront UI components
+src/lib/stripe.ts         — lazily-initialized Stripe client
+public/images/            — product photos and logo mark used by the site
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Connected to GitHub — pushing to `main` triggers a production deploy on Vercel automatically. Preview deployments are created for other branches.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+vercel deploy         # preview
+vercel deploy --prod  # production (or just push to main)
+```

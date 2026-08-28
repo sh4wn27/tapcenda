@@ -72,8 +72,8 @@ export default function TermsPage() {
               review link before it ships, we&apos;re unable to accept
               returns for change of mind. If your card arrives damaged,
               defective, or programmed incorrectly, contact us at{" "}
-              <a href="mailto:hello@tapcenda.com" className="underline hover:text-ink">
-                hello@tapcenda.com
+              <a href="mailto:tapcenda@gmail.com" className="underline hover:text-ink">
+                tapcenda@gmail.com
               </a>{" "}
               within 30 days of delivery and we&apos;ll replace it at no
               charge.
@@ -145,8 +145,8 @@ export default function TermsPage() {
             <h2 className="font-display text-lg font-semibold text-ink">9. Contact us</h2>
             <p className="mt-3">
               Questions about these Terms? Email{" "}
-              <a href="mailto:hello@tapcenda.com" className="underline hover:text-ink">
-                hello@tapcenda.com
+              <a href="mailto:tapcenda@gmail.com" className="underline hover:text-ink">
+                tapcenda@gmail.com
               </a>
               .
             </p>

@@ -16,6 +16,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.tapcenda.com"),
   title: "Tapcenda — Google Reviews NFC Card for Businesses",
   description:
     "Tapcenda makes it effortless to collect Google Reviews. Our pre-programmed NFC card sends happy customers straight to your Google Business review page with a single tap — no app required.",

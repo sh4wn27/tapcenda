@@ -17,9 +17,9 @@ export default function Footer() {
           <div className="flex gap-6">
             <a href="/privacy" className="transition-colors hover:text-blue">Privacy</a>
             <a href="/terms" className="transition-colors hover:text-blue">Terms</a>
-            <a href="mailto:hello@tapcenda.com" className="transition-colors hover:text-blue">Contact</a>
+            <a href="mailto:tapcenda@gmail.com" className="transition-colors hover:text-blue">Contact</a>
           </div>
-          <p>Ships within 3-5 business days · hello@tapcenda.com</p>
+          <p>Ships within 3-5 business days · tapcenda@gmail.com</p>
         </div>
       </div>
 

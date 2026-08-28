@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://tapcenda.com/sitemap.xml",
+    sitemap: "https://www.tapcenda.com/sitemap.xml",
   };
 }

@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 
-const PRICING: Record<number, { unitAmount: number; name: string }> = {
-  1: { unitAmount: 3000, name: "Google Reviews NFC Card — Single" },
-  2: { unitAmount: 5000, name: "Google Reviews NFC Card — 2-Pack (Save $10)" },
+const PRICING: Record<
+  number,
+  { unitAmount: number; name: string; description: string }
+> = {
+  1: {
+    unitAmount: 3000,
+    name: "Google Reviews NFC Card — Single",
+    description: "1 pre-programmed NFC card, custom-linked to your Google Business review page.",
+  },
+  2: {
+    unitAmount: 5000,
+    name: "Google Reviews NFC Card — 2-Pack (Save $10)",
+    description: "2 pre-programmed NFC cards, custom-linked to your Google Business review page.",
+  },
 };
 
 export async function POST(request: NextRequest) {
@@ -38,10 +49,15 @@ export async function POST(request: NextRequest) {
         {
           price_data: {
             currency: "usd",
-            product_data: { name: tier.name },
+            product_data: {
+              name: tier.name,
+              description: tier.description,
+              images: [`${origin}/images/products/card-front.png`],
+            },
             unit_amount: tier.unitAmount,
           },
           quantity: 1,
+          adjustable_quantity: { enabled: true, minimum: 1, maximum: 5 },
         },
       ],
       shipping_address_collection: { allowed_countries: ["US", "CA"] },

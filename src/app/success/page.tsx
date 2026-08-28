@@ -53,7 +53,7 @@ export default async function SuccessPage({
 
         <h1 className="font-display text-2xl font-semibold text-ink">Order confirmed</h1>
         <p className="mt-3 text-sm text-ink-soft">
-          Thank you for your purchase{order?.email ? `, we&apos;ll send updates to ${order.email}` : ""}.
+          Thank you for your purchase{order?.email ? `, we'll send updates to ${order.email}` : ""}.
         </p>
 
         {order?.itemName && (

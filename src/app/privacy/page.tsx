@@ -136,8 +136,8 @@ export default function PrivacyPage() {
             <p className="mt-3">
               You can ask us to access, correct, or delete the personal
               information we hold about you by emailing{" "}
-              <a href="mailto:hello@tapcenda.com" className="underline hover:text-ink">
-                hello@tapcenda.com
+              <a href="mailto:tapcenda@gmail.com" className="underline hover:text-ink">
+                tapcenda@gmail.com
               </a>
               . We&apos;ll respond as quickly as we can.
             </p>
@@ -164,8 +164,8 @@ export default function PrivacyPage() {
             <h2 className="font-display text-lg font-semibold text-ink">9. Contact us</h2>
             <p className="mt-3">
               Questions about this policy? Email{" "}
-              <a href="mailto:hello@tapcenda.com" className="underline hover:text-ink">
-                hello@tapcenda.com
+              <a href="mailto:tapcenda@gmail.com" className="underline hover:text-ink">
+                tapcenda@gmail.com
               </a>
               .
             </p>

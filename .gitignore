@@ -30,9 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
-!.env.example
 
 # vercel
 .vercel
@@ -41,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Claude Code project instructions (never commit)
+# Claude Code project instructions and tooling (never commit)
 CLAUDE.md
+.claude/
+
+# raw/unprocessed source assets — final assets live in public/images
+media/
