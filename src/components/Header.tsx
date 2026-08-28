@@ -29,10 +29,13 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-8">
-        <a href="#top" className="group flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-blue/20 bg-blue-light transition-transform duration-300 group-hover:scale-110">
-            <span className="h-2.5 w-2.5 rounded-full bg-blue" />
-          </span>
+        <a href="#top" className="group flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-mark.png"
+            alt="Tapcenda logo"
+            className="h-8 w-8 transition-transform duration-300 group-hover:scale-110"
+          />
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
             Tapcenda
           </span>
