@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
             custom: "Your Google Business review link",
           },
           type: "text",
-          text: { minimum_length: 10, maximum_length: 500 },
+          text: { minimum_length: 10, maximum_length: 200 },
           optional: false,
         },
       ],
